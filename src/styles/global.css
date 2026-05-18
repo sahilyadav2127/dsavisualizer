@@ -1,0 +1,62 @@
+/* global.css — base styles, variables, scrollbar */
+
+:root {
+    --bg-main:      rgb(2, 6, 23);
+    --bg-card:      rgb(15, 23, 42);
+    --text-light:   rgb(248, 250, 252);
+    --text-muted:   rgb(148, 163, 184);
+    --accent-cyan:  rgb(34, 211, 238);
+    --accent-purple:rgb(129, 140, 248);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --font-main:    'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body.light-mode {
+    --bg-main:      rgb(255, 255, 255);
+    --bg-card:      rgb(248, 250, 252);
+    --text-light:   rgb(15, 23, 42);
+    --text-muted:   rgb(71, 85, 105);
+    --accent-cyan:  rgb(8, 145, 178);
+    --border-color: rgb(226, 232, 240);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light-mode {
+    background-image: radial-gradient(rgb(226, 232, 240) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(30, 41, 59);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}

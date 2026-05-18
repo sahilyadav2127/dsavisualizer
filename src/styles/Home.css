@@ -1,0 +1,158 @@
+/* Home.css */
+
+/* Hero section */
+#homehead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 60px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    color: var(--accent-purple);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.hero-title {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.highlight-text {
+    background: linear-gradient(135deg, rgb(34, 211, 238) 0%, rgb(129, 140, 248) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 19px;
+    max-width: 650px;
+    margin-bottom: 45px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Primary button */
+.startvisualizingbutton {
+    background: linear-gradient(135deg, rgb(34, 211, 238), rgb(14, 165, 233));
+    color: rgb(2, 6, 23);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.startvisualizingbutton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(34, 211, 238, 0.35);
+}
+
+/* Ghost button */
+.algorithmrace {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.algorithmrace:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-muted);
+}
+
+/* What You'll Learn section */
+#homelearn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+    margin-bottom: 60px;
+}
+
+#homelearn h3 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.learn-grid {
+    display: flex;
+    gap: 80px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 50px 80px;
+    max-width: 950px;
+    width: 100%;
+}
+
+.learn-grid ul {
+    list-style: none;
+    padding: 0;
+}
+
+.learn-grid li {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.learn-grid li::before {
+    content: "✓";
+    color: var(--accent-cyan);
+    font-weight: 900;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #homehead {
+        padding: 60px 20px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .learn-grid {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px;
+    }
+}

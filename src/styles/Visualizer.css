@@ -1,0 +1,556 @@
+/* =============================================================
+   Visualizer.css
+   Full styles for the DSA Visualizer page
+   Sections:
+     1. CSS Variables
+     2. Layout
+     3. Sidebar
+     4. Top Controls & Buttons
+     5. Stats Row
+     6. Status Banner
+     7. Bar Chart Canvas
+     8. Bar States (sorting + binary search)
+     9. Bottom Row (pseudocode + complexity)
+    10. Tree Canvas & Chips
+    11. Animations
+   ============================================================= */
+
+
+/* -------------------------------------------------------------
+   1. CSS Variables
+   ------------------------------------------------------------- */
+:root {
+  --bg-main:      #0a0b1e;
+  --bg-card:      #151632;
+  --border-color: #2a2c52;
+  --accent-cyan:  #00f2fe;
+  --accent-purple:#7000ff;
+  --text-light:   #ffffff;
+  --text-muted:   #8b8da5;
+  --success:      #00ff88;
+  --warning:      #ffb800;
+  --danger:       #ff4d4d;
+}
+
+
+/* -------------------------------------------------------------
+   2. Layout — outer container splits sidebar + main
+   ------------------------------------------------------------- */
+.visualizer-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  min-height: calc(100vh - 70px);
+  background-color: var(--bg-main);
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+}
+
+.main-viz {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0; /* prevents flex overflow */
+}
+
+/* Reusable card box */
+.viz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+
+/* -------------------------------------------------------------
+   3. Sidebar — algorithm selector
+   ------------------------------------------------------------- */
+.sidebar {
+  width: 220px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.sidebar-group {
+  margin-bottom: 25px;
+}
+
+.sidebar-group h3 {
+  font-size: 11px;
+  color: var(--accent-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.algo-btn {
+  width: 100%;
+  padding: 12px 15px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.algo-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.algo-btn.active {
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--accent-cyan);
+  border-color: rgba(0, 242, 254, 0.2);
+}
+
+
+/* -------------------------------------------------------------
+   4. Top Controls & Buttons
+   ------------------------------------------------------------- */
+.top-ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.algo-info h2 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Speed slider */
+.slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-box label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Target value input (search algos) */
+.target-input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+
+.target-input-box label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.target-input-box input {
+  width: 55px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.target-input-box input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* Base button style */
+.btn-viz {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+/* Play button — cyan */
+.btn-viz.pri {
+  background: var(--accent-cyan);
+  color: #000;
+}
+
+.btn-viz.pri:hover {
+  box-shadow: 0 0 14px rgba(0, 242, 254, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Random / secondary button */
+.btn-viz.sec {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
+}
+
+.btn-viz.sec:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Pause / Resume button — yellow */
+.btn-viz.pause-btn {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  min-width: 100px;
+}
+
+.btn-viz.pause-btn:hover {
+  background: rgba(251, 191, 36, 0.28);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+}
+
+/* Stop button — red, always visible */
+.btn-viz.stop-btn {
+  background: rgba(255, 77, 77, 0.12);
+  color: var(--danger);
+  border: 1px solid rgba(255, 77, 77, 0.35);
+}
+
+.btn-viz.stop-btn:hover {
+  background: rgba(255, 77, 77, 0.25);
+  box-shadow: 0 0 12px rgba(255, 77, 77, 0.35);
+}
+
+.btn-viz.stop-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------
+   5. Stats Row — 3 cards showing comparisons / swaps / size
+   ------------------------------------------------------------- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.stat-card h4 {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.stat-card p {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+
+/* -------------------------------------------------------------
+   6. Status Banner — shows current step info
+   ------------------------------------------------------------- */
+.status-banner {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.status-compare {
+  background: rgba(0, 242, 254, 0.08);
+  border-color: rgba(0, 242, 254, 0.25);
+  color: var(--accent-cyan);
+}
+
+.status-swap {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #fbbf24;
+}
+
+.status-found {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.3);
+  color: var(--success);
+}
+
+.status-notfound {
+  background: rgba(255, 77, 77, 0.1);
+  border-color: rgba(255, 77, 77, 0.3);
+  color: var(--danger);
+}
+
+.status-info {
+  background: rgba(129, 140, 248, 0.1);
+  border-color: rgba(129, 140, 248, 0.3);
+  color: #a5b4fc;
+}
+
+
+/* -------------------------------------------------------------
+   7. Bar Chart Canvas
+   ------------------------------------------------------------- */
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 320px;
+  padding: 20px 10px 10px;
+  overflow: hidden;
+}
+
+.bars-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 260px;
+  width: 100%;
+}
+
+/* Each column holds: value label → bar → index label */
+.bar-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.bar-val {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bar {
+  width: 100%;
+  background: linear-gradient(to top, var(--accent-purple), var(--accent-cyan));
+  border-radius: 3px 3px 0 0;
+  transition: height 0.15s ease, background 0.15s ease, opacity 0.2s ease;
+}
+
+.bar-index {
+  font-size: 15px;
+  color: rgba(125, 130, 186, 0.5);
+  font-weight: 500;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+
+/* -------------------------------------------------------------
+   8. Bar States
+   ------------------------------------------------------------- */
+
+/* Sorting — currently comparing */
+.bar.active {
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+/* Found / sorted */
+.bar.found {
+  background: var(--success);
+  box-shadow: 0 0 15px var(--success);
+}
+
+/* Binary search — within current search range */
+.bar.in-range {
+  background: linear-gradient(to top, #4f46e5, #818cf8);
+}
+
+/* Binary search — mid pointer */
+.bar.mid {
+  background: linear-gradient(to top, #d97706, #fbbf24) !important;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.7);
+}
+
+/* Binary search — eliminated from range */
+.bar.eliminated {
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.2;
+}
+
+/* MID label shown above the mid bar */
+.mid-label {
+  font-size: 8px;
+  font-weight: 900;
+  color: #fbbf24;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 1px;
+}
+
+
+/* -------------------------------------------------------------
+   9. Bottom Row — pseudocode + complexity cards
+   ------------------------------------------------------------- */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 15px;
+}
+
+.code-box h3,
+.info-box h3 {
+  font-size: 11px;
+  color: var(--accent-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.code-box pre {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.comp-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.comp-item b {
+  color: var(--accent-cyan);
+}
+
+.live-row {
+  background: rgba(0, 242, 254, 0.03);
+  padding: 10px 8px !important;
+  border-radius: 4px;
+  margin-top: 5px;
+  border: none !important;
+}
+
+.live-row span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+
+/* -------------------------------------------------------------
+   10. Tree Canvas & Result Chips
+   ------------------------------------------------------------- */
+
+/* Tree SVG wrapper */
+.tree-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 16px 10px;
+}
+
+.tree-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Sequence result bar below the tree */
+.tree-result-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 20px;
+}
+
+.tree-result-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tree-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Each visited node chip */
+.tree-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(0, 242, 254, 0.08);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* Currently active chip pulses */
+.tree-chip-cur {
+  background: var(--accent-cyan) !important;
+  color: #000 !important;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+  animation: chip-pulse 0.6s ease infinite alternate;
+}
+
+.tree-chip-arr {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 1px;
+}
+
+
+/* -------------------------------------------------------------
+   11. Animations
+   ------------------------------------------------------------- */
+@keyframes chip-pulse {
+  from { box-shadow: 0 0 6px rgba(0, 242, 254, 0.4); }
+  to   { box-shadow: 0 0 16px rgba(0, 242, 254, 0.9); }
+}

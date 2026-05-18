@@ -1,0 +1,87 @@
+/* Navbar.css */
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 60px;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-mode #navbar {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* Logo */
+#navbarlogo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+#navbarlogo span {
+    color: var(--accent-cyan);
+}
+
+/* Nav links */
+#navbarlinks {
+    display: flex;
+    gap: 6px;
+}
+
+#navbarlinks a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+#navbarlinks a:hover {
+    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#navbarlinks a.active {
+    color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.08);
+    border-color: rgba(34, 211, 238, 0.2);
+}
+
+/* Theme toggle button */
+#navbarbutton button {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+#navbarbutton button:hover {
+    border-color: var(--accent-cyan);
+}
+
+@media (max-width: 768px) {
+    #navbar {
+        padding: 12px 20px;
+    }
+
+    #navbarlinks {
+        display: none;
+    }
+}

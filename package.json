@@ -1,0 +1,20 @@
+{
+  "name": "dsavisualizer",
+  "version": "1.0.0",
+  "description": "DSAVISUALIZER",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx parcel ./public/index.html",
+    "build": "npx parcel ./public/index.html"
+  },
+  "author": "sahil yadav",
+  "license": "ISC",
+  "dependencies": {
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router": "^7.14.0"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  }
+}

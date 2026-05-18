@@ -1,0 +1,189 @@
+/* RaceMode.css */
+
+.race-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.race-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.race-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Controls bar */
+.race-controls-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px 36px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 36px;
+}
+
+.ctrl-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+}
+
+.ctrl-group select {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.ctrl-group select:hover {
+    border-color: var(--accent-cyan);
+}
+
+.vs-text {
+    color: var(--text-muted);
+    font-weight: 700;
+    align-self: flex-end;
+    padding-bottom: 4px;
+}
+
+/* Buttons */
+.start-btn {
+    background: var(--accent-cyan);
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.start-btn:hover {
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+    transform: translateY(-1px);
+}
+
+.start-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.reset-btn {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-muted);
+}
+
+.reset-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Race track boxes */
+.track-box {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.track-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.track-info h3 {
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.track-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.track-stats b {
+    color: var(--accent-cyan);
+}
+
+/* Bar chart */
+.race-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 180px;
+}
+
+.r-bar {
+    flex: 1;
+    background: rgba(34, 211, 238, 0.1);
+    border-radius: 3px 3px 0 0;
+    transition: height 0.15s ease;
+}
+
+/* Algorithm 1 active bar — cyan */
+.r-bar.active {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+/* Algorithm 2 active bar — purple */
+.r-bar.alt {
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.r-bar.alt.active {
+    background: rgb(168, 85, 247);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+}
